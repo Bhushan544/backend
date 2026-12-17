@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "description": "a backend at chai aur code channel - youtube",
   "type": "module",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
-    "dev": "nodemon src/index.js"
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [
     "javascript",
@@ -15,7 +18,13 @@
   "author": "Hitesh Choudhary",
   "license": "ISC",
   "devDependencies": {
-    "nodemon": "^3.0.1",
-    "prettier": "^3.0.3"
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }
